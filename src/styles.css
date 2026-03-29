@@ -1,0 +1,104 @@
+:root{
+  --qq-1: #640d5f; /* purple */
+  --qq-2: #b12c00; /* deep orange */
+  --qq-3: #eb5b00; /* orange */
+  --qq-4: #ffcc00; /* yellow */
+  --bg-dark: #071018;
+  --panel: #0e1519;
+  --card: #0e1a1d;
+  --muted: #9fb0b6;
+  --white: #eaf3f6;
+  --surface: rgba(255,255,255,0.04);
+  --glass: rgba(255,255,255,0.02);
+  --radius: 12px;
+  --shadow: 0 10px 30px rgba(0,0,0,0.6);
+  --max-width: 1200px;
+}
+
+*{box-sizing:border-box}
+html,body,#root{height:100%;margin:0;font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;}
+body{background:linear-gradient(180deg,var(--bg-dark) 0%, #041018 100%); color:var(--white); -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;}
+
+/* generic card */
+.aq-card{background:var(--card); padding:16px; border-radius:var(--radius); box-shadow:var(--shadow); color:var(--white);}
+
+/* buttons */
+.aq-btn{border:0; cursor:pointer; padding:10px 12px; border-radius:10px; font-weight:700}
+.aq-btn-primary{background:linear-gradient(90deg,var(--qq-3),var(--qq-4)); color:#081018}
+.aq-btn-ghost{background:transparent; color:var(--white); border:1px solid rgba(255,255,255,0.04)}
+.aq-btn-cta{background:linear-gradient(90deg,var(--qq-3),var(--qq-4)); color:#081018; padding:12px 18px; border-radius:14px}
+
+/* inputs */
+.aq-input, .aq-textarea { width:100%; background:#061418; border:1px solid rgba(255,255,255,0.03); color:var(--white); padding:10px; border-radius:10px; outline:none }
+.aq-input:focus, .aq-textarea:focus { box-shadow:0 6px 18px rgba(0,0,0,0.6); border-color:rgba(255,255,255,0.06) }
+
+/* layout basics */
+.layout-root{min-height:100vh; display:flex; background:linear-gradient(180deg,var(--bg-dark),#041018)}
+.layout-main{margin-left:240px; padding:28px; width:100%}
+@media (max-width:880px){ .layout-main{margin-left:80px; padding:18px} }
+
+/* sidepanel */
+.sp-root{position:fixed; left:0; top:0; bottom:0; width:240px; background:var(--panel); padding:14px; display:flex; flex-direction:column; gap:12px; z-index:40; transition:width 180ms ease}
+.sp-collapsed{width:72px}
+.sp-top{display:flex; align-items:center; gap:8px}
+.sp-brand{display:flex; align-items:center; gap:8px; color:var(--qq-yellow); cursor:pointer}
+.sp-badge{font-size:12px; color:var(--panel); background:linear-gradient(90deg,var(--qq-3),var(--qq-4)); padding:4px 8px; border-radius:8px; margin-left:6px}
+.sp-toggle{margin-left:auto; background:transparent; border:none; color:var(--muted); cursor:pointer}
+.sp-navlist{display:flex; flex-direction:column; gap:8px}
+.sp-nav{display:flex; align-items:center; gap:12px; padding:10px 12px; border-radius:10px; background:transparent; color:var(--white); border:none; cursor:pointer; text-align:left}
+.sp-nav:hover{background:rgba(255,255,255,0.02)}
+.sp-nav--active{background:linear-gradient(90deg, rgba(235,91,0,0.06), rgba(255,204,0,0.03)); color:var(--qq-yellow)}
+.sp-icon{width:28px; height:28px; border-radius:8px; background:#071319; display:grid; place-items:center}
+.sp-spacer{flex:1}
+.sp-logout{padding:10px; border-radius:10px; background:#131a1d; color:#ffb3b3; border:none; cursor:pointer}
+
+/* dashboard header */
+.dash-header{display:flex; justify-content:space-between; gap:18px; align-items:flex-start; flex-wrap:wrap}
+.dash-title-row{display:flex; align-items:baseline; gap:12px}
+.dash-title{margin:0; font-size:20px}
+.dash-date{font-size:13px; color:var(--muted)}
+.dash-quote{margin-top:8px; color:var(--muted)}
+.dash-actions{display:flex; gap:12px; align-items:center}
+.achievement{display:flex; flex-direction:column; align-items:flex-end}
+.ach-count{font-weight:800; color:var(--qq-orange)}
+
+/* panel row (when add is open) */
+.panel-row{display:grid; grid-template-columns:1fr 320px; gap:12px; margin-top:16px}
+@media (max-width:960px){ .panel-row{grid-template-columns:1fr} }
+
+/* tasks */
+.tasks-section{margin-top:24px}
+.tasks-header{display:flex; justify-content:space-between; align-items:center}
+.task-list{margin-top:12px; display:grid; gap:12px}
+.task-item{display:flex; align-items:center; justify-content:space-between; padding:12px; border-radius:10px; background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02)); border:1px solid rgba(255,255,255,0.02)}
+.task-item--done{background:linear-gradient(90deg, rgba(235,91,0,0.05), rgba(255,204,0,0.02)); border:1px solid rgba(235,91,0,0.13)}
+.task-left{display:flex; gap:12px; align-items:center; flex:1}
+.task-title{font-weight:700; color:var(--white)}
+.task-desc{font-size:13px; color:var(--muted)}
+.task-actions{display:flex; gap:8px}
+
+/* landing page */
+.lp-viewport{min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px}
+.lp-card{width:100%; max-width:var(--max-width); display:grid; grid-template-columns:1fr 420px; gap:24px; padding:28px; border-radius:16px; background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); box-shadow:var(--shadow)}
+@media(max-width:980px){ .lp-card{grid-template-columns:1fr} }
+.lp-left{display:flex; flex-direction:column; justify-content:center; gap:12px}
+.lp-title{font-size:36px; margin:0}
+.lp-sub{color:var(--qq-yellow); font-weight:700}
+.lp-desc{color:var(--muted)}
+.lp-actions{display:flex; gap:10px; margin-top:8px}
+.lp-feats{display:flex; gap:8px; margin-top:12px}
+.lp-art .art-card{background:linear-gradient(135deg, rgba(235,91,0,0.04), rgba(255,204,0,0.02)); padding:12px; border-radius:12px; text-align:center}
+.art-caption{margin-top:8px; color:var(--muted); font-size:13px}
+
+/* small utility */
+.aq-h2{margin:0 0 8px 0}
+.aq-h3{margin:0 0 12px 0}
+.aq-form{display:flex; flex-direction:column; gap:10px}
+.aq-row{display:flex; gap:8px; align-items:center}
+.muted{color:var(--muted)}
+.form-err{color:#ff7b7b; margin-top:8px}
+
+/* profile layout */
+.profile-card{max-width:920px}
+.profile-grid{display:flex; gap:20px; align-items:center; flex-wrap:wrap}
+.avatar{width:120px; height:120px; border-radius:16px; background:#061417; display:grid; place-items:center; color:var(--muted); font-size:40px; overflow:hidden}
